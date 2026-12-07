@@ -1,39 +1,9 @@
-body{
-    font-family: "Montserrat", serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex-shrink: 2;
-}
-h1{
-    font-size: 4rem;
-    margin-right: 100px;
-}
-p{
-    width: 75vw;
-    font-size: 20px;
-}
-ul{
-    justify-items: left;
-}
-li{
-    width: 75vw;
-    text-align: left;
-    font-size: 20px;
-}
-#lightmode{
-    display: none;
-}
-#light-settings{
-    align-self: center;
-    border: solid 2px lightgray;
-    padding: 10px;
-    border-radius: 20px;
-    position: absolute;
-    right: 10px;
-    top: 10px;
-}
-#light-settings:hover{
-    cursor: pointer;
-    background-color: gray;
-}
+:root{color-scheme:light;--paper:#f6f6f0;--ink:#202820;--muted:#535e55;--line:#c3c9bc;--accent:#266648;--tint:#e7ecdf;--btn:#233b2c;--btn-text:#fff}
+:root[data-theme=dark]{color-scheme:dark;--paper:#171f1a;--ink:#edf1e7;--muted:#b6c5b9;--line:#49584a;--accent:#a6dba5;--tint:#27362b;--btn:#c7e2bf;--btn-text:#18261c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{max-width:1280px;margin:auto;padding:0 clamp(20px,6vw,88px);font:1.05rem/1.6 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper)}a{color:inherit;text-underline-offset:.22em}a:hover{color:var(--accent)}button{cursor:pointer;font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.skip{position:absolute;top:-5em}.skip:focus{top:0;background:var(--paper);z-index:2}
+header,nav,.links,figcaption,footer,.more{display:flex;align-items:center}header,footer,figcaption{justify-content:space-between}header{border-bottom:1px solid var(--line);min-height:80px}nav,.links,.more{gap:clamp(12px,2vw,28px);flex-wrap:wrap}nav a,.brand{text-decoration:none}nav a:hover{text-decoration:underline}.brand{font:italic bold 2.6rem/1 Georgia,serif;letter-spacing:-.12em}h1 span,h2 span,.brand span{color:var(--accent)}#theme,#shuffle{background:transparent;border:1px solid var(--line);border-radius:2rem;padding:.35rem .8rem}#theme{font-size:1.2rem;width:42px;height:42px;padding:0}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(25px,6vw,100px);align-items:center;padding:clamp(54px,8vw,118px) 0}.eyebrow,small{color:var(--muted);font:500 .84rem/1.5 ui-monospace,monospace}.eyebrow{text-transform:uppercase;letter-spacing:.13em;margin:0 0 14px}h1,h2,h3{margin:0;line-height:1.03}h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.065em}h1{font-size:clamp(4rem,7.4vw,7.1rem)}h2{font-size:clamp(3rem,5vw,5rem);margin-bottom:32px}h3{font-size:clamp(1.4rem,2.3vw,2.1rem);letter-spacing:-.05em}.intro>p:not(.eyebrow){max-width:48ch;margin:25px 0;color:var(--muted)}.button{display:inline-block;background:var(--btn);color:var(--btn-text);padding:.7em 1.2em;text-decoration:none;border-radius:3px}.button:hover{color:var(--btn-text);transform:translateY(-2px)}
+.print{margin:0;background:var(--tint);border:1px solid var(--line);padding:clamp(15px,2.5vw,34px);box-shadow:6px 6px 0 var(--line);transform:rotate(1.5deg)}.art{background:#224e41;aspect-ratio:1}.art canvas{display:block;width:100%;height:auto}.print figcaption{gap:10px;padding-top:16px}.print strong,.print small{display:block}#shuffle{font-size:.9rem}#shuffle:hover{background:var(--paper)}
+main>section+section,footer{border-top:1px solid var(--line);padding:clamp(40px,6vw,80px) 0}.projects,.journals{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px)}.plate{height:clamp(145px,17vw,225px);position:relative;overflow:hidden;display:grid;place-items:center}.pitch{background:#285440}.field{position:absolute;inset:12%;border:2px solid #79a080;background:linear-gradient(90deg,transparent 49.7%,#79a080 50%,transparent 50.4%)}.field:after{content:'';position:absolute;inset:20% 40%;border:2px solid #79a080;border-radius:50%}.playercard{transform:rotate(-9deg);border:3px double #65502d;background:#e4c078;color:#322e21;padding:.7em 1em;border-radius:12% 12% 40% 40%;font:bold 2rem/1 Georgia;text-align:center;box-shadow:8px 7px #193c2c}.playercard small{font-size:.8rem;color:inherit}.sky{background:#b5ced7}.sun{width:77px;height:77px;background:#ffd27c;border-radius:50%;transform:translate(33px,-18px)}.cloud{position:absolute;background:#f6f6f0;border-radius:50px;width:135px;height:42px;top:54%;box-shadow:0 7px #8daeb9}.cloud:before,.cloud:after{content:'';position:absolute;background:inherit;border-radius:50%;width:56px;height:56px;bottom:10px;left:20px}.cloud:after{width:72px;height:72px;left:52px;bottom:6px}.details{padding:20px 0}.details h3{margin-top:8px}.details p,.journals p,.journal-page p{color:var(--muted)}.more{border-top:1px solid var(--line);padding-top:18px;margin-bottom:0}.journals a{display:flex;gap:20px;align-items:center;text-decoration:none;padding:22px 0;border-block:1px solid var(--line)}.journals p{margin:.5em 0 0}.icon{font:3rem Georgia;color:var(--accent)}.book{font-size:2.6rem}.journals a:hover h3{text-decoration:underline}footer h2{margin:0}.journal-page{max-width:720px;min-height:65vh;padding:80px 0}.journal-page h1{font-size:clamp(3rem,7vw,6rem)}.empty{margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.intro{animation:enter .55s ease-out}.print{animation:unfold .7s ease-out}.playercard,.cloud,.button{transition:transform .25s}article:hover .playercard{transform:translateY(-5px) rotate(-4deg)}article:hover .cloud{transform:translateX(9px)}@keyframes enter{from{opacity:0;translate:0 14px}}@keyframes unfold{from{opacity:0;transform:translateY(14px) rotate(-2deg)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media(max-width:720px){.hero,.projects,.journals{grid-template-columns:1fr}.print{width:min(96%,440px);justify-self:center}.hero{gap:40px}.journals{gap:0}.journals a+a{border-top:0}footer{align-items:flex-start;gap:20px;flex-direction:column}header{min-height:68px}nav{font-size:.95rem}}

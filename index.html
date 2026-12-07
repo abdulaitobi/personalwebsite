@@ -1,33 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daniel Abdulai</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <script src="https://kit.fontawesome.com/ce954a986c.js" crossorigin="anonymous"></script>
-</head>
-<body>
-    <h1>Daniel Abdulai</h1>
-    <div id="light-settings">
-        <i id="darkmode" class="fa-solid fa-3x fa-moon"></i>
-        <i id="lightmode" class="fa-solid fa-3x fa-sun"></i>      
-    </div>
-    <p>Hey there, I am Daniel. I am a current student taking a Bachelor's in Computing Science at <a href="https://www.tru.ca/">Thompson Rivers University</a>. <br><br>
-       I love competitive coding and building tasking projects.<br><br>
-       Some of my favorite projects include <a href="https://abdulaitobi.github.io/todolist/">To-do list</a>, <a href="https://abdulaitobi.github.io/weatherapp/">Weather App</a>, and <a href="https://abdulaitobi.github.io/calculator/">Calculator.</a>
-       You can find my other projects on my <a href="https://github.com/abdulaitobi">Github.</a><br><br>
-    </p>
-    <p>
-        You can reach out to me on <a href="https://www.linkedin.com/in/daniel-abdulai">LinkedIn</a>, and email me <a href="mailto:abdulaitobi14@gmail.com">here</a>
-    </p>
-    <script src="script.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daniel Abdulai · Software Developer</title>
+<meta name="description" content="Daniel Abdulai’s software projects, generative art, chess journal and Bible notes.">
+<link rel="icon" href="favicon/favicon-32x32.png"><link rel="stylesheet" href="styles.css"><script defer src="script.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="#main" aria-label="Daniel Abdulai home"><b>da<span>.</span></b></a>
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#contact">Contact</a><button id="theme" hidden aria-label="Dark theme" aria-pressed="false">◐</button></nav></header>
+<main id="main">
+<section class="hero"><div class="intro"><p class="eyebrow">Daniel Abdulai / Portfolio</p><h1>Software<br>developer<span>.</span></h1><p>Hey, I’m Daniel. I study Computing Science at <a href="https://www.tru.ca/">Thompson Rivers University</a> in Kamloops, BC. I build things around the stuff I enjoy, from football cards to generative art.</p><a class="button" href="#projects">Explore my work</a></div>
+<figure class="print"><div class="art"><canvas id="art" width="640" height="640" aria-label="Geometric mosaic composed of colourful triangular tiles"></canvas></div><figcaption><div><strong>Seeded mosaic</strong><small id="seed-label" aria-live="polite">Seed 42</small></div><button id="shuffle" hidden><span aria-hidden="true">⟳</span> New seed</button></figcaption></figure></section>
+<section id="projects"><p class="eyebrow">Development</p><h2>Selected projects</h2><div class="projects">
+<article><div class="plate pitch" aria-hidden="true"><div class="field"></div><div class="playercard">FC<br><small>MARKET</small></div></div><div class="details"><small>Node.js · Express · PostgreSQL</small><h3>FIFA Card Marketplace</h3><p>A searchable player-card inventory where collectors can add cards, update prices and manage their listings.</p><div class="links"><a href="https://fifa-card-marketplace.onrender.com/">Live app</a><a href="https://github.com/abdulaitobi/fifa_card_marketplace">Source code</a></div></div></article>
+<article><div class="plate sky" aria-hidden="true"><div class="sun"></div><div class="cloud"></div></div><div class="details"><small>JavaScript · Visual Crossing API</small><h3>Live Weather</h3><p>Look up a city to see its current conditions. The scene changes with the weather, and temperatures switch between Celsius and Fahrenheit.</p><div class="links"><a href="https://abdulaitobi.github.io/weatherapp/">Live app</a><a href="https://github.com/abdulaitobi/weatherapp">Source code</a></div></div></article></div>
+<p class="more">More builds <a href="https://abdulaitobi.github.io/todolist/">To-do List</a> <a href="https://abdulaitobi.github.io/calculator/">Calculator</a> <a href="https://github.com/abdulaitobi">GitHub</a></p></section>
+<section id="writing"><p class="eyebrow">Away from the keyboard</p><h2>Writing</h2><div class="journals"><a href="writing/chess.html"><span class="icon" aria-hidden="true">♞</span><div><h3>Chess journal</h3><p>Games, positions and ideas from the board.</p></div></a><a href="writing/bible.html"><span class="icon book" aria-hidden="true">✞</span><div><h3>Bible notes</h3><p>Passages, questions and reflections from Scripture.</p></div></a></div></section></main>
+<footer id="contact"><div><p class="eyebrow">Get in touch</p><h2>Say hello<span>.</span></h2></div><div class="links"><a href="mailto:abdulaitobi14@gmail.com">Email me</a><a href="https://www.linkedin.com/in/daniel-abdulai">LinkedIn</a><a href="https://github.com/abdulaitobi">GitHub</a></div></footer></body></html>
