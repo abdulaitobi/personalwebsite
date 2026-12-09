@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Group Anagrams · NeetCode notes · Daniel Abdulai</title>
+<meta name="description" content="Daniel’s JavaScript notes on grouping anagrams using a map of letter counts.">
+<link rel="icon" href="../favicon/favicon-32x32.png"><link rel="stylesheet" href="../styles.css"><script defer src="../script.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="../index.html" aria-label="Daniel Abdulai home">Daniel Abdulai</a>
+<nav aria-label="Main"><a href="../index.html#projects">Projects</a><a href="../index.html#writing">Writing</a><a href="#contact">Contact</a><button id="theme" hidden aria-label="Dark theme" aria-pressed="false">◐</button></nav></header>
+<main id="main" class="journal-page note-reader"><article><p class="eyebrow"><a href="neetcode.html">NeetCode notes</a></p><h1>Group Anagrams</h1><small>Arrays &amp; hashing · JavaScript</small>
+<p>Given a list of lowercase words, group words that use the same letters the same number of times. You can return the groups in any order.</p>
+<p class="prompt"><strong>Try by hand</strong> — How would you group the words in <code>strs=["act","pots","tops","cat","stop","hat"]</code>?</p>
+<h2>My approach</h2>
+<p>I’ve attempted this problem before, so I recognize the letter-counting approach.</p>
+<p>My first thought is to use an array of 26 elements, one for each letter. As I go through each word, I count how many times each letter shows up and store those counts with the word in a map. Then I group the words that have the same counts into the same array and return an array of those groups.</p>
+<h2>My first implementation in JavaScript</h2>
+<p>I moved the 26-element array outside the inner loop so each word gets its own count array. Once I’ve counted all the letters in a word, I store the word as the map key and its counts as the value.</p>
+<pre tabindex="0" aria-label="JavaScript code"><code>groupAnagrams(strs) {
+    let map = new Map()
+    for(let i = 0; i &lt; strs.length; i++){
+        let array = new Array(26).fill(0);
+        for(let j = 0; j &lt; strs[i].length; j++){
+            array[strs[i].charCodeAt(j) - 'a'.charCodeAt(0)] += 1
+        }
+        map.set(strs[i], array)
+    }
+}</code></pre>
+<p>At this point I wondered how to tell which words belong together. JavaScript’s <code>Map</code> treats each new array as a different key, even when two arrays contain identical counts. I needed a key that preserved all 26 counts in order. Then I remembered JavaScript’s <code>join()</code> method. With <code>array.join(",")</code>, I get a string where the commas separate the counts and each position still corresponds to a letter. Anagrams produce the same string, so I can use it as the map key and collect the matching words under it.</p>
+<h2>Grouping the anagrams</h2>
+<p>I’m thinking of grouping words that produce the same key. What I’m still unsure about is how to find the earlier words that belong in the same group as the one I’m looking at now.</p>
+<p>For example, suppose I start a group with <code>"act"</code>. When I reach <code>"cat"</code> later, its letter counts give me the same string key. If the value under that key is the array containing <code>"act"</code>, how do I retrieve that array so I can add <code>"cat"</code>?</p>
+<pre tabindex="0" aria-label="JavaScript code"><code>groupAnagrams(strs) {
+    let map = new Map()
+    let res = []
+    for(let i = 0; i &lt; strs.length; i++){
+        let array = new Array(26).fill(0);
+        for(let j = 0; j &lt; strs[i].length; j++){
+            array[strs[i].charCodeAt(j) - 'a'.charCodeAt(0)] += 1
+        }
+        const key = array.join(",");
+
+        map.set(arr[i], key)
+    }
+}</code></pre>
+<h2>Testing my groups</h2>
+<p>I used the letter-count string as the key and stored a group under it. When I saw that key again, I retrieved the group and appended another item.</p>
+<pre tabindex="0" aria-label="JavaScript code"><code>groupAnagrams(strs) {
+    let map = new Map()
+    let res = []
+    for(let i = 0; i &lt; strs.length; i++){
+        let array = new Array(26).fill(0);
+        for(let j = 0; j &lt; strs[i].length; j++){
+            array[strs[i].charCodeAt(j) - 'a'.charCodeAt(0)] += 1
+        }
+        const key = array.join(",");
+        if(!map.has(key)){
+            let group = []
+            group.push(array[i])
+            map.set(key, group)
+        }
+        else{
+            map.get(key).push(array[i])
+        }
+    }
+    for(const value of map.values()){
+        res.push(value)
+    }
+    return res
+}</code></pre>
+<p><strong>Output I saw</strong></p>
+<pre tabindex="0" aria-label="Example output"><code>[["1","0"],["0","0","0"],["0"]]</code></pre>
+<h2>My final solution in JavaScript</h2>
+<p>The group sizes in my test run were right, but the groups contained counts. I traced both <code>push</code> calls and saw that <code>array[i]</code> reads from the 26 letter counts. I changed both calls to use <code>strs[i]</code>, the word I was processing. Now when <code>"cat"</code> produces the same key as <code>"act"</code>, it joins the group that already contains <code>"act"</code>.</p>
+<pre tabindex="0" aria-label="JavaScript code"><code>groupAnagrams(strs) {
+    let map = new Map()
+    let res = []
+    for(let i = 0; i &lt; strs.length; i++){
+        let array = new Array(26).fill(0);
+        for(let j = 0; j &lt; strs[i].length; j++){
+            array[strs[i].charCodeAt(j) - 'a'.charCodeAt(0)] += 1
+        }
+        const key = array.join(",");
+        if(!map.has(key)){
+            let group = []
+            group.push(strs[i])
+            map.set(key, group)
+        }
+        else{
+            map.get(key).push(strs[i])
+        }
+    }
+    for(const value of map.values()){
+        res.push(value)
+    }
+    return res
+}</code></pre>
+<p><strong>Output for my test input</strong></p>
+<pre tabindex="0" aria-label="Example output"><code>[["act","cat"],["pots","tops","stop"],["hat"]]</code></pre>
+<h2>Things to watch out for</h2>
+<ul><li><strong>When I reset the counts.</strong> Creating the array inside the character loop erased the counts from earlier letters. Each word needs one fresh array that lasts through its entire character loop.</li>
+<li><strong>What identifies a group.</strong> Using the word as the map key gave <code>"act"</code> and <code>"cat"</code> separate entries. Joining their letter counts gives both words the same key, which lets me retrieve the existing group.</li>
+<li><strong>Which array I’m reading.</strong> My input is <code>strs</code>, my count array is <code>array</code>, and <code>arr</code> was undefined in an earlier draft. When I build the key, I need the counts. When I add to a group, I need the current word from <code>strs[i]</code>, both for the first word and for later matches.</li></ul>
+<p><a href="neetcode.html">Back to NeetCode notes</a></p></article></main><footer id="contact"><div><h2>Say hello<span>.</span></h2></div><div class="links"><a href="mailto:abdulaitobi14@gmail.com">Email me</a><a href="https://www.linkedin.com/in/daniel-abdulai">LinkedIn</a><a href="https://github.com/abdulaitobi">GitHub</a></div></footer></body></html>

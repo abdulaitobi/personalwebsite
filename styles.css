@@ -14,3 +14,26 @@ main>section+section,footer{border-top:1px solid var(--line);padding:clamp(40px,
 }
 
 @media (min-width: 960px) { .journals { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.entry-card {
+  display: block;
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  border-left: .3rem solid var(--accent);
+  background: var(--tint);
+  color: var(--ink);
+  text-decoration: none;
+}
+.entry-card h2 { margin: .5rem 0; font-size: clamp(2rem, 5vw, 3rem); }
+.entry-card p { margin: 0; }
+.entry-card:hover h2, .entry-card:focus-visible h2 { text-decoration: underline; }
+.note-reader { margin-inline: auto; }
+.note-reader article > small { display: block; margin: 1rem 0 2rem; }
+.note-reader h2 { margin: 2.75rem 0 1rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.note-reader p, .note-reader li { line-height: 1.75; }
+.note-reader li + li { margin-top: .7rem; }
+.note-reader .prompt { padding: 1rem 1.25rem; background: var(--tint); border-left: 3px solid var(--accent); }
+.note-reader pre { background: #182b24; color: #eff5e9; border-radius: .55rem; padding: 1.2rem; overflow-x: auto; font-size: .95rem; line-height: 1.65; }
+.note-reader pre:focus-visible { outline: 3px solid var(--accent); }
+.note-reader :is(p, li) code { background: var(--tint); color: var(--ink); padding: .1em .25em; border-radius: .2em; overflow-wrap: anywhere; }
