@@ -21,9 +21,13 @@ toggle.addEventListener('click', () => {
 const canvas = document.querySelector('#art');
 if (canvas) {
   const ctx = canvas.getContext('2d');
-  const colors = ['#183c35', '#38826a', '#abc2a2', '#f5dbab', '#e88a56'];
+  let seed = 42;
   const size = canvas.width / 8;
-  function draw(seed) {
+  function draw() {
+    const theme = getComputedStyle(canvas);
+    const colors = ['--ink', '--btn', '--accent', '--line', '--tint'].map(name =>
+      theme.getPropertyValue(name).trim()
+    );
     let state = seed >>> 0;
     function random() {
       state = (1664525 * state + 1013904223) >>> 0;
@@ -47,11 +51,13 @@ if (canvas) {
     }
     document.querySelector('#seed-label').textContent = 'Seed ' + seed;
   }
-  draw(42);
+  draw();
+  toggle.addEventListener('click', draw);
   const shuffle = document.querySelector('#shuffle');
   shuffle.hidden = false;
   shuffle.addEventListener('click', () => {
-    draw(Math.floor(Math.random() * 4294967296));
+    seed = Math.floor(Math.random() * 4294967296);
+    draw();
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       canvas.animate([{opacity: 0.65}, {opacity: 1}], {duration: 280});
     }
